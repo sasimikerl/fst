@@ -1,0 +1,46 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.25kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-trixie
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 104B done
+#5 DONE 0.0s
+
+#6 [2/7] RUN apt-get update &&     apt-get install -y curl &&     apt-get install -y patch &&     rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [4/7] RUN curl -fsSL "https://codeload.github.com/wenet-e2e/WeTextProcessing/tar.gz/refs/tags/v1.3.0"         -o /tmp/wetext.tar.gz &&     echo "d7b45e878543306ebf8392ed8f529b8e1a6cb52b66a4fd6c90834d36df7498c8 /tmp/wetext.tar.gz"         | sha256sum -c - &&     mkdir -p /opt/wetext &&     tar -xzf /tmp/wetext.tar.gz -C /opt/wetext --strip-components=1 &&     rm /tmp/wetext.tar.gz
+#7 CACHED
+
+#8 [6/7] COPY wetext_ko.patch fst_compose.py checksums.txt /opt/wetext/
+#8 CACHED
+
+#9 [3/7] RUN pip install pynini==2.1.7
+#9 CACHED
+
+#10 [5/7] WORKDIR /opt/wetext
+#10 CACHED
+
+#11 [7/7] RUN mkdir -p /opt/wetext/fst &&     patch -p1 < /opt/wetext/wetext_ko.patch &&     python -m tn --language ko --cache_dir /opt/wetext/fst-cache &&     python -m itn --language ko --cache_dir /opt/wetext/fst-cache &&     python /opt/wetext/fst_compose.py &&     [ -s /opt/wetext/fst/ko_tn.fst ] &&     [ -s /opt/wetext/fst/ko_itn.fst ]
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 writing image sha256:3dc953ea5e1b38f266ae59de45e65c0f2b1abf31f16139e1983d8d810156cdfc done
+#12 naming to docker.io/library/fst-build done
+#12 DONE 0.0s
+1b3e50867b92f41668315963badf5190  out/ko_tn.fst
+0c432ad5fb3a6c3dfbf5d755d008ba77  out/ko_itn.fst
+FST 체크섬 일치

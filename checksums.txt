@@ -1,8 +1,0 @@
-# 체크섬
-
-# WeTextProcessing v1.3.0 tarball (sha256)
-d7b45e878543306ebf8392ed8f529b8e1a6cb52b66a4fd6c90834d36df7498c8  wetext-v1.3.0.tar.gz
-
-# FST 산출물 (md5)
-1b3e50867b92f41668315963badf5190  ko_tn.fst
-0c432ad5fb3a6c3dfbf5d755d008ba77  ko_itn.fst

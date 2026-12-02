@@ -1,42 +1,31 @@
-# FST
+# FST Output
 
-한글 숫자 변환용 OpenFST 바이너리 FST 파일과 생성 파이프라인입니다.
+한국어 숫자 변환 원샷 FST 빌드 출력. `build.sh`가 생성합니다.
 
-## FST 파일
+## 파일
 
-- `ko_tn.fst` — 정규화 (아라비아 숫자 → 한글 숫자)
-- `ko_itn.fst` — 역정규화 (한글 숫자 → 아라비아 숫자)
-
-다운로드:
-
-- https://github.com/sasimikerl/fst/raw/main/ko_tn.fst
-- https://github.com/sasimikerl/fst/raw/main/ko_itn.fst
-
-## 생성 파이프라인
-
-| 파일 | 설명 |
+| 파일 | 목적 |
 |------|------|
-| `Dockerfile` | FST 빌드 이미지 (python 3.13 + pynini 2.1.7 + WeTextProcessing v1.3.0) |
-| `build.sh` | 빌드 실행, FST 수집 (`out/`), 체크섬 보고 |
-| `fst_compose.py` | tagger∘R∘verbalizer 단일 FST 구성 + sentinel 자기점검 |
-| `wetext_ko.patch` | 한국어 패치 (통화 기호 → 한글 단어, 통화 순서 value-first) |
-| `checksums.txt` | WeTextProcessing tarball sha256 + FST md5 |
+| `ko_tn.fst` | 정규화 (TN) — 아라비아 숫자 → 한글 숫자 |
+| `ko_itn.fst` | 역정규화 (ITN) — 한글 숫자 → 아라비아 숫자 |
 
-## 빌드
+`tagger∘R∘verbalizer∘S` 구조의 단일 FST입니다. S 트랜스듀서는 닫는 구두점 앞과 문장 끝의 공백을 제거합니다. 각 단계의 동작 세부 사항은 루트 `README.md` 참조.
 
-```
-./build.sh
-```
+루트 레벨 `ko_tn.fst`/`ko_itn.fst`와 byte-identical 한 사본입니다.
 
-`out/` 디렉터리에 FST가 생성되고 `checksums.txt` 대비 체크섬을 보고합니다.
+## 버전
 
-## 검증
+v3c (2026-12-01)
 
-- 빌드 시 `fst_compose.py`의 sentinel 자기점검이 실행됩니다.
-- `out/` FST의 md5를 `checksums.txt`와 대조합니다.
-- FST를 디렉터리에 배치하고 `knc_create` 로딩 후 knc 회귀 테스트를 실행합니다.
+| 파일 | md5 | 크기 | 상태 |
+|------|-----|------|------|
+| `ko_tn.fst` | `ffa2dd54829ea868f6167a77a3af22d2` | 4,797,298 B | 66,044 |
+| `ko_itn.fst` | `32f1009e19c6890e87e597445525b1a4` | 541,150 B | 8,005 |
 
-## 변경 이력
+## 사용법
 
-- 2026-12-01 — 생성 파이프라인 코드 추가 (Dockerfile, build.sh,
-  fst_compose.py, wetext_ko.patch, checksums.txt)
+FST가 포함된 디렉터리를 KNC 모듈의 `knc_create(fst_dir)`에 전달해 로드합니다.
+
+## 관련 문서
+
+- 동작 변경 이력과 문서화된 한계는 루트 `README.md` 참조
